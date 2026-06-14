@@ -64,8 +64,8 @@ void rotation_matrix_from_angles(float out_rotation[3 * 3], const float angles[3
 }
 
 
-static inline float determinant_mat4(const float mat[4 * 4]) {
-	float result;
+static inline double determinant_mat4(const double mat[4 * 4]) {
+	double result;
 	result =  24.0f * mat[0] * mat[5] * mat[10] * mat[15];
 	result -= 24.0f * mat[0] * mat[5] * mat[11] * mat[14];
 	result -= 24.0f * mat[0] * mat[6] * mat[9] * mat[15];
@@ -94,7 +94,7 @@ static inline float determinant_mat4(const float mat[4 * 4]) {
 }
 
 
-static inline void adjoint_mat4(float result[4 * 4], const float mat[4 * 4]) {
+static inline void adjoint_mat4(double result[4 * 4], const double mat[4 * 4]) {
 	result[15] =  6.0f * mat[0] * mat[5] * mat[10];
 	result[11] = -6.0f * mat[0] * mat[5] * mat[11];
 	result[15] -= 6.0f * mat[0] * mat[6] * mat[9];
@@ -194,10 +194,13 @@ static inline void adjoint_mat4(float result[4 * 4], const float mat[4 * 4]) {
 }
 
 
-void invert_mat4(float out_inv[4 * 4], float mat[4 * 4]) {
-	float det = determinant_mat4(mat);
-	adjoint_mat4(out_inv, mat);
-	float scale = 4.0f / det;
+void invert_mat4(float out_inv[4 * 4], float matf[4 * 4]) {
+	double mat[4 * 4];
+	for (int i = 0; i != 16; ++i) mat[i] = matf[i];
+	double det = determinant_mat4(mat);
+	double inv[4 * 4];
+	adjoint_mat4(inv, mat);
+	double scale = 4.0f / det;
 	for (uint32_t i = 0; i != 4 * 4; ++i)
-		out_inv[i] *= scale;
+		out_inv[i] = inv[i] * scale;
 }
