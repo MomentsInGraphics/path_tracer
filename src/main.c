@@ -660,6 +660,9 @@ int write_constant_buffer(constant_buffers_t* constant_buffers, const app_t* app
 	float aspect = ((float) app->swapchain.extent.width) / ((float) app->swapchain.extent.height);
 	get_world_to_projection_space(cts.world_to_projection_space, &app->scene_spec.camera, aspect);
 	invert_mat4(cts.projection_to_world_space, cts.world_to_projection_space);
+	cross(cts.camera_mw_mx, &cts.world_to_projection_space[3 * 4], &cts.world_to_projection_space[0 * 4]);
+	cross(cts.camera_my_mw, &cts.world_to_projection_space[1 * 4], &cts.world_to_projection_space[3 * 4]);
+	cross(cts.camera_mx_my, &cts.world_to_projection_space[0 * 4], &cts.world_to_projection_space[1 * 4]);
 	// Update the staging buffer
 	memcpy((uint8_t*) constant_buffers->staging_data + constant_buffers->staging.buffers[buffer_index].memory_offset, &cts, sizeof(cts));
 	VkMappedMemoryRange range = {

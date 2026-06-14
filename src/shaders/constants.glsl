@@ -7,6 +7,11 @@ layout (row_major, std140, binding = 0) uniform constants {
 	vec3 g_camera_pos;
 	//! The type of camera to be used, as indicated by the camera_type_t enum
 	int g_camera_type;
+	/*! mx, my and mw are the first three entries of the first, second and
+		fourth row of g_world_to_projection_space, respectively. These vectors
+		are cross products of two of these. Needed to compute camera ray
+		directions efficiently.*/
+	vec3 g_camera_my_mw, g_camera_mw_mx, g_camera_mx_my;
 	//! The normalized normal to feed to get_shading_space() to obtain a local
 	//! frame for a projection based on spherical coordinates.
 	vec3 g_hemispherical_camera_normal;

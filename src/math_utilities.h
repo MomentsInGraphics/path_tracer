@@ -49,6 +49,14 @@ void rotation_matrix_from_angles(float out_rotation[3 * 3], const float angles[3
 void invert_mat4(float out_inv[4 * 4], float mat[4 * 4]);
 
 
+//! Cross product of two 3D vectors
+static inline void cross(float out_cross[3], const float a[3], const float b[3]) {
+	out_cross[0] = a[1] * b[2] - a[2] * b[1];
+	out_cross[1] = a[2] * b[0] - a[0] * b[2];
+	out_cross[2] = a[0] * b[1] - a[1] * b[0];
+}
+
+
 //! A helper for half_to_float() to modify floats bit by bit
 typedef union {
 	uint32_t u;

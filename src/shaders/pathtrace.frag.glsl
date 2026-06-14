@@ -382,8 +382,9 @@ void main() {
 		}
 		else if (true) {
 			ray_origin = get_camera_ray_origin(clip_space_xy, g_projection_to_world_space);
-			ray_dir = get_camera_ray_direction_cross(clip_space_xy, g_world_to_projection_space);
+			//ray_dir = get_camera_ray_direction_cross(clip_space_xy, g_world_to_projection_space);
 			//ray_dir = get_camera_ray_direction_bad(clip_space_xy, g_projection_to_world_space);
+			ray_dir = get_camera_ray_direction(clip_space_xy, g_camera_my_mw, g_camera_mw_mx, g_camera_mx_my);
 		}
 		else {
 			float t_max;

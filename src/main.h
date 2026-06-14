@@ -239,6 +239,7 @@ typedef struct {
 	float projection_to_world_space[4 * 4];
 	float camera_pos[3];
 	int camera_type;
+	float camera_my_mw[4], camera_mw_mx[4], camera_mx_my[4];
 	float hemispherical_camera_normal[3];
 	float pad_1;
 	float dequantization_factor[3], pad_2, dequantization_summand[3], pad_3;

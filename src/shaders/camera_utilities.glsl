@@ -86,6 +86,18 @@ vec3 get_camera_ray_direction_cross(vec2 clip_space_xy, mat4 world_to_clip) {
 }
 
 
+/*! Returns a normalized ray direction for a camera ray. my_mw, mw_mx and mx_my
+	are precomputed cross products for the first three entries of row vectors
+	of the world to clip space transformation matrix. The meaning of
+	clip_space_xy is as in get_camera_ray_origin().*/
+vec3 get_camera_ray_direction(vec2 clip_space_xy, vec3 my_mw, vec3 mw_mx, vec3 mx_my) {
+	float x = clip_space_xy.x;
+	float y = clip_space_xy.y;
+	vec3 d = fma(vec3(y), mw_mx, fma(vec3(x), my_mw, mx_my));
+	return normalize(d);
+}
+
+
 /*! Produces a camera ray ray_origin + t * ray_dir that starts at the near
 	clipping plane for t=0 and ends at the far clipping plane for t=t_max.
 	ray_dir is normalized and t_max is positive. The meaning of
