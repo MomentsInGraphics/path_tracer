@@ -375,8 +375,28 @@ void main() {
 	vec3 ray_origin, ray_dir;
 	if (g_camera_type <= 1) {
 		vec2 ray_tex_coord = jittered * g_inv_viewport_size;
-		ray_origin = get_camera_ray_origin(ray_tex_coord, g_projection_to_world_space);
-		ray_dir = get_camera_ray_direction(ray_tex_coord, g_world_to_projection_space);
+		vec2 clip_space_xy = 2.0 * ray_tex_coord - vec2(1.0);
+		if (false) {
+			ray_origin = get_camera_ray_origin_old(ray_tex_coord, g_projection_to_world_space);
+			ray_dir = get_camera_ray_direction_old(ray_tex_coord, g_world_to_projection_space);
+		}
+		else if (true) {
+			ray_origin = get_camera_ray_origin(clip_space_xy, g_projection_to_world_space);
+			ray_dir = get_camera_ray_direction_cross(clip_space_xy, g_world_to_projection_space);
+			//ray_dir = get_camera_ray_direction_bad(clip_space_xy, g_projection_to_world_space);
+		}
+		else {
+			float t_max;
+			get_camera_ray(ray_origin, ray_dir, t_max, clip_space_xy, g_world_to_projection_space, g_projection_to_world_space);
+			if (false) {
+				// Test whether t_max gives a point on the far clipping plane
+				vec4 far_point = vec4(ray_origin + t_max * ray_dir, 1.0);
+				vec4 far_plane = transpose(g_world_to_projection_space) * vec4(0.0, 0.0, -1.0, 1.0);
+				float zero = dot(far_point, far_plane);
+				g_out_color = vec4(zero * 1.0e7);
+				return;
+			}
+		}
 	}
 	else {
 		mat3 hemisphere_to_world_space = get_shading_space(g_hemispherical_camera_normal);
