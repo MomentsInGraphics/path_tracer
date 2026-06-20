@@ -79,8 +79,10 @@ vec3 get_camera_ray_direction_cross(vec2 clip_space_xy, mat4 world_to_clip) {
 	vec3 mx = transpose(world_to_clip)[0].xyz;
 	vec3 my = transpose(world_to_clip)[1].xyz;
 	vec3 mw = transpose(world_to_clip)[3].xyz;
-	vec3 u = mx - clip_space_xy.x * mw;
-	vec3 v = my - clip_space_xy.y * mw;
+	float x = clip_space_xy.x;
+	float y = clip_space_xy.y;
+	vec3 u = fma(vec3(-x), mw, mx);
+	vec3 v = fma(vec3(-y), mw, my);
 	vec3 d = cross(u, v);
 	return normalize(d);
 }
@@ -105,7 +107,7 @@ vec3 get_camera_ray_direction(vec2 clip_space_xy, vec3 my_mw, vec3 mw_mx, vec3 m
 void get_camera_ray(out vec3 ray_origin, out vec3 ray_dir, out float t_max,
 	vec2 clip_space_xy, mat4 world_to_clip, mat4 clip_to_world)
 {
-	// Use -1 for old OpenGL conventions
+	// With old OpenGL conventions, use z_n=-1
 	float z_n = 0.0;
 	// Compute the ray origin
 	vec4 n_c = vec4(clip_space_xy, z_n, 1.0);
@@ -117,8 +119,10 @@ void get_camera_ray(out vec3 ray_origin, out vec3 ray_dir, out float t_max,
 	vec3 my = transpose(world_to_clip)[1].xyz;
 	vec3 mz = transpose(world_to_clip)[2].xyz;
 	vec3 mw = transpose(world_to_clip)[3].xyz;
-	vec3 u = mx - clip_space_xy.x * mw;
-	vec3 v = my - clip_space_xy.y * mw;
+	float x = clip_space_xy.x;
+	float y = clip_space_xy.y;
+	vec3 u = fma(vec3(-x), mw, mx);
+	vec3 v = fma(vec3(-y), mw, my);
 	vec3 d = cross(u, v);
 	// Compute the normalization factor for d
 	float d_fac = inversesqrt(dot(d, d));
